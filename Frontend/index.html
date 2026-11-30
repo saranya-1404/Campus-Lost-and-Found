@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Campus Lost and Found - a student portal to reconnect people with their belongings.">
+    <title>Campus Lost and Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login is the first screen users see -->
+    <main id="loginPage" class="login-page">
+        <section class="login-panel">
+            <a class="brand" href="#" aria-label="Campus Lost and Found home">
+                <span class="brand-mark">C</span>
+                <span>Campus <strong>Lost &amp; Found</strong></span>
+            </a>
+
+            <div class="login-content">
+                <p class="eyebrow">CAMPUS COMMUNITY PORTAL</p>
+                <h1>Welcome back.</h1>
+                <p class="login-intro">Sign in to view and manage campus lost and found reports.</p>
+
+                <form id="loginForm" class="login-form">
+                    <label for="loginEmail">Email address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="username" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+
+                    <button type="submit" class="primary-button" id="loginButton">
+                        Sign in <span aria-hidden="true">→</span>
+                    </button>
+                    <p id="loginMessage" class="form-message" role="status"></p>
+                </form>
+                <p class="login-footnote">Use your registered campus account.</p>
+            </div>
+        </section>
+
+        <aside class="login-art" aria-label="Campus Lost and Found">
+            <div class="art-copy">
+                <span class="art-kicker">ONE CAMPUS. ONE COMMUNITY.</span>
+                <h2>Lost something?<br><span>Find your way back.</span></h2>
+                <p>A simpler way to reconnect belongings with the people they belong to.</p>
+            </div>
+
+            <div class="orbit-logo" aria-hidden="true">
+                <div class="orbit-ring">
+                    <span> CAMPUS LOST &amp; FOUND • CAMPUS LOST &amp; FOUND • </span>
+                </div>
+                <div class="orbit-center">
+                    <svg viewBox="0 0 100 100" role="img" aria-label="">
+                        <path d="M43 18a25 25 0 1 0 17 43l18 18 8-8-18-18A25 25 0 0 0 43 18Zm0 11a14 14 0 1 1 0 28 14 14 0 0 1 0-28Z" fill="currentColor"/>
+                        <path d="M43 35a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z" fill="#09142b"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="art-caption"><span></span> YOUR CAMPUS, CONNECTED</div>
+        </aside>
+    </main>
+
+    <!-- Dashboard appears only after successful login -->
+    <div id="dashboardPage" class="dashboard-page" hidden>
+        <header class="dashboard-header">
+            <a class="brand dashboard-brand" href="#dashboard">
+                <span class="brand-mark">C</span>
+                <span>Campus <strong>Lost &amp; Found</strong></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link active" href="#dashboard">Dashboard</a>
+                <a class="nav-link" href="#itemsSection">Browse items</a>
+                <a class="nav-link" href="#reportSection">Report item</a>
+            </nav>
+
+            <div class="header-user">
+                <span id="welcomeName">Student</span>
+                <button id="logoutButton" class="logout-button" type="button">Log out</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main" id="dashboard">
+            <section class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">CAMPUS OVERVIEW</p>
+                    <h1>Lost &amp; Found Dashboard</h1>
+                    <p class="muted">A live view of items reported on campus.</p>
+                </div>
+                <a href="#reportSection" class="primary-button report-shortcut">＋ Report an item</a>
+            </section>
+
+            <section class="stats-grid" aria-label="Item summary">
+                <article class="stat-card">
+                    <span class="stat-label">Total items</span>
+                    <strong id="totalCount">—</strong>
+                    <span class="stat-note">All reported items</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Lost items</span>
+                    <strong id="lostCount">—</strong>
+                    <span class="stat-note">Reported as lost</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Found items</span>
+                    <strong id="foundCount">—</strong>
+                    <span class="stat-note">Reported as found</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Active cases</span>
+                    <strong id="activeCount">—</strong>
+                    <span class="stat-note">Currently active</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Pending cases</span>
+                    <strong id="pendingCount">—</strong>
+                    <span class="stat-note">Awaiting an update</span>
+                </article>
+            </section>
+
+            <section id="itemsSection" class="items-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CAMPUS LISTINGS</p>
+                        <h2>Recently reported items</h2>
+                    </div>
+                    <button id="refreshButton" class="text-button" type="button">↻ Refresh</button>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="search" id="searchInput" placeholder="Search item name or description..." aria-label="Search items">
+                    <select id="categoryFilter" aria-label="Filter by category">
+                        <option value="">All categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Books">Books</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <select id="typeFilter" aria-label="Filter by listing type">
+                        <option value="">Lost &amp; found</option>
+                        <option value="lost">Lost</option>
+                        <option value="found">Found</option>
+                    </select>
+                    <button id="searchButton" class="filter-button" type="button">Search</button>
+                </div>
+
+                <p id="itemsMessage" class="items-message" role="status">Loading items...</p>
+                <div id="itemsContainer" class="items-grid"></div>
+            </section>
+
+            <section id="reportSection" class="report-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CONTRIBUTE TO THE COMMUNITY</p>
+                        <h2>Report an item</h2>
+                    </div>
+                </div>
+
+                <form id="reportForm" class="report-form">
+                    <div class="form-field">
+                        <label for="reportItemName">Item name</label>
+                        <input type="text" id="reportItemName" required placeholder="e.g. Blue water bottle">
+                    </div>
+                    <div class="form-field">
+                        <label for="reportType">Report type</label>
+                        <select id="reportType" required>
+                            <option value="lost">Lost</option>
+                            <option value="found">Found</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="reportCategory">Category</label>
+                        <select id="reportCategory" required>
+                            <option value="">Choose category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Books">Books</option>
+                            <option value="Bags">Bags</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="reportLocation">Location</label>
+                        <input type="text" id="reportLocation" required placeholder="Where was it lost or found?">
+                    </div>
+                    <div class="form-field">
+                        <label for="reportDate">Date</label>
+                        <input type="date" id="reportDate" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="reportImage">Image URL <span>(optional)</span></label>
+                        <input type="url" id="reportImage" placeholder="https://...">
+                    </div>
+                    <div class="form-field full-field">
+                        <label for="reportDescription">Description</label>
+                        <textarea id="reportDescription" rows="3" required placeholder="Add a short description..."></textarea>
+                    </div>
+                    <div class="full-field form-actions">
+                        <button class="primary-button" type="submit" id="reportButton">Submit report <span aria-hidden="true">→</span></button>
+                        <p id="reportMessage" class="form-message" role="status"></p>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+<!-- Claims Section -->
+<section id="claims">
+    <h2>Submit a Claim</h2>
+
+    <form id="claimForm">
+
+        <label for="claimItemId">Item ID:</label>
+        <input
+            type="text"
+            id="claimItemId"
+            placeholder="Enter the item ID"
+            required
+        >
+
+        <label for="claimDescription">Why is this item yours?</label>
+        <textarea
+            id="claimDescription"
+            placeholder="Describe the item and explain why it belongs to you"
+            required
+        ></textarea>
+
+        <button type="submit">Submit Claim</button>
+
+        <p id="claimMessage"></p>
+
+    </form>
+</section>
+
+<!-- Admin Dashboard Section -->
+<section id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+
+    <div id="adminStats">
+        <p>Total Users: <span id="totalUsers">0</span></p>
+        <p>Total Items: <span id="totalItems">0</span></p>
+        <p>Active Items: <span id="activeItems">0</span></p>
+        <p>Claimed Items: <span id="claimedItems">0</span></p>
+        <p>Total Claims: <span id="totalClaims">0</span></p>
+        <p>Pending Claims: <span id="pendingClaims">0</span></p>
+        <p>Approved Claims: <span id="approvedClaims">0</span></p>
+        <p>Rejected Claims: <span id="rejectedClaims">0</span></p>
+    </div>
+
+    <h3>Manage Claims</h3>
+    <div id="adminClaims"></div>
+
+    <p id="adminMessage"></p>
+</section>
+
+<!-- Student Dashboard Section -->
+<section id="studentDashboard">
+
+    <h2>Student Dashboard</h2>
+
+    <div id="studentStats">
+
+        <div class="student-stat-card">
+            <h3>Items Reported</h3>
+            <p id="myTotalItems">0</p>
+        </div>
+
+        <div class="student-stat-card">
+            <h3>Claims Submitted</h3>
+            <p id="myTotalClaims">0</p>
+        </div>
+
+    </div>
+
+    <h3>My Reported Items</h3>
+    <div id="myItems"></div>
+
+    <h3>My Submitted Claims</h3>
+    <div id="myClaims"></div>
+
+    <p id="studentMessage"></p>
+
+</section>
+
+
+
+        <footer class="dashboard-footer">Campus Lost &amp; Found Portal <span>2026</span></footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
