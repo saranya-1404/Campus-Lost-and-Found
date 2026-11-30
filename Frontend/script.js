@@ -1,6 +1,6 @@
 // Campus Lost and Found frontend
 // These API addresses match the existing Express backend.
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-lost-and-found-api-jirk.onrender.com/api";
 const ITEMS_API = API_BASE_URL + "/items";
 const LOGIN_API = API_BASE_URL + "/auth/login";
 const REPORT_API = API_BASE_URL + "/items";
@@ -375,7 +375,7 @@ if (claimForm) {
         }
 
         try {
-            const response = await fetch("http://localhost:5000/api/claims", {
+            const response = await fetch("https://campus-lost-and-found-api-jirk.onrender.com/api/claims", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -429,7 +429,7 @@ async function loadAdminDashboard() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/dashboard/admin",
+            "https://campus-lost-and-found-api-jirk.onrender.com/api/dashboard/admin",
             {
                 method: "GET",
                 headers: {
@@ -467,7 +467,7 @@ async function loadAdminClaims() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/claims",
+            "https://campus-lost-and-found-api-jirk.onrender.com/api/claims",
             {
                 method: "GET",
                 headers: {
@@ -560,7 +560,7 @@ async function updateClaimStatus(claimId, newStatus) {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/claims/" + claimId,
+            "https://campus-lost-and-found-api-jirk.onrender.com/api/claims/" + claimId,
             {
                 method: "PUT",
                 headers: {
@@ -608,7 +608,7 @@ async function loadStudentDashboard() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/dashboard/my",
+            "https://campus-lost-and-found-api-jirk.onrender.com/api/dashboard/my",
             {
                 method: "GET",
                 headers: {
